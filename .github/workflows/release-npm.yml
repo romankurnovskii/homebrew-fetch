@@ -24,13 +24,15 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 9
+          version: 12
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build packages and CLI
-        run: pnpm run build
+      - name: Test and lint
+        run: |
+          pnpm run test
+          pnpm run lint
 
       - name: Publish to NPM
         run: pnpm publish --access public --no-git-checks
