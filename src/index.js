@@ -1,6 +1,6 @@
 import fs from 'fs/promises';
 import path from 'path';
-import simpleGit from 'simple-git';
+import { simpleGit } from 'simple-git';
 
 const CASKS_REPO_NAME = 'homebrew-cask';
 const CASKS_FOLDER_PREFIX = 'Casks';
