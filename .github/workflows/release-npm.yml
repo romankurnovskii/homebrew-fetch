@@ -35,5 +35,19 @@ jobs:
           pnpm run test
           pnpm run lint
 
+      - name: Check if version already published
+        id: published
+        run: |
+          PKG_NAME="$(node -p "JSON.parse(require('fs').readFileSync('package.json','utf8')).name")"
+          PKG_VERSION="$(node -p "JSON.parse(require('fs').readFileSync('package.json','utf8')).version")"
+          if npm view "${PKG_NAME}@${PKG_VERSION}" version >/dev/null 2>&1; then
+            echo "${PKG_NAME}@${PKG_VERSION} already published — skipping publish."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "${PKG_NAME}@${PKG_VERSION} not published — proceeding."
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publish to NPM
+        if: steps.published.outputs.skip != 'true'
         run: pnpm publish --access public --no-git-checks
